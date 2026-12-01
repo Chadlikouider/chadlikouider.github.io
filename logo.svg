@@ -1,0 +1,283 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Deep space background gradient -->
+    <radialGradient id="spaceBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0a0a2e"/>
+      <stop offset="60%" stop-color="#050518"/>
+      <stop offset="100%" stop-color="#000005"/>
+    </radialGradient>
+
+    <!-- Accretion disk hot plasma gradient -->
+    <linearGradient id="diskTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff2200" stop-opacity="0.0"/>
+      <stop offset="15%" stop-color="#ff4400" stop-opacity="0.7"/>
+      <stop offset="30%" stop-color="#ff8800"/>
+      <stop offset="45%" stop-color="#ffcc44"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#ffcc44"/>
+      <stop offset="70%" stop-color="#ff8800"/>
+      <stop offset="85%" stop-color="#ff4400" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#ff2200" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <linearGradient id="diskBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cc1100" stop-opacity="0.0"/>
+      <stop offset="20%" stop-color="#cc3300" stop-opacity="0.5"/>
+      <stop offset="40%" stop-color="#dd5500"/>
+      <stop offset="50%" stop-color="#ff9944"/>
+      <stop offset="60%" stop-color="#dd5500"/>
+      <stop offset="80%" stop-color="#cc3300" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#cc1100" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Photon sphere glow -->
+    <radialGradient id="photonSphere" cx="50%" cy="50%" r="50%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="78%" stop-color="#ff6600" stop-opacity="0.15"/>
+      <stop offset="85%" stop-color="#ffaa33" stop-opacity="0.5"/>
+      <stop offset="90%" stop-color="#ffcc66" stop-opacity="0.8"/>
+      <stop offset="93%" stop-color="#ffffff" stop-opacity="0.9"/>
+      <stop offset="96%" stop-color="#ffcc66" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#ff4400" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Event horizon gradient -->
+    <radialGradient id="eventHorizon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="85%" stop-color="#000000"/>
+      <stop offset="95%" stop-color="#0a0000"/>
+      <stop offset="100%" stop-color="#1a0500"/>
+    </radialGradient>
+
+    <!-- Gravitational lensing ring gradient -->
+    <radialGradient id="lensRing" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="transparent"/>
+      <stop offset="82%" stop-color="#ff660015"/>
+      <stop offset="88%" stop-color="#ff880030"/>
+      <stop offset="92%" stop-color="#ff660015"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+
+    <!-- Jet glow gradient -->
+    <linearGradient id="jetGradUp" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#6688ff" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#4455cc" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#2233aa" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="jetGradDown" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#aaccff" stop-opacity="0.6"/>
+      <stop offset="30%" stop-color="#6688ff" stop-opacity="0.3"/>
+      <stop offset="70%" stop-color="#4455cc" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#2233aa" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Heavy glow filter -->
+    <filter id="heavyGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur1"/>
+      <feGaussianBlur stdDeviation="2" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Soft glow -->
+    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Intense photon ring glow -->
+    <filter id="photonRingGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3" result="blur1"/>
+      <feGaussianBlur stdDeviation="1.5" result="blur2"/>
+      <feComponentTransfer in="blur1" result="bright">
+        <feFuncA type="linear" slope="3"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode in="bright"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Jet glow filter -->
+    <filter id="jetGlow" x="-100%" y="-50%" width="300%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <!-- Star twinkle filter -->
+    <filter id="starGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="1.5" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Clipping for accretion disk behind black hole -->
+    <clipPath id="diskClipTop">
+      <rect x="0" y="0" width="200" height="100"/>
+    </clipPath>
+    <clipPath id="diskClipBottom">
+      <rect x="0" y="100" width="200" height="100"/>
+    </clipPath>
+
+    <!-- Mask to cut out the event horizon from the disk -->
+    <mask id="holeInDisk">
+      <rect width="200" height="200" fill="white"/>
+      <ellipse cx="100" cy="100" rx="28" ry="28" fill="black"/>
+    </mask>
+
+    <!-- Doppler shift gradient for disk asymmetry -->
+    <linearGradient id="dopplerShift" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#4488ff" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#ff4400" stop-opacity="0.3"/>
+    </linearGradient>
+
+    <!-- Warped light ring -->
+    <filter id="warpFilter">
+      <feTurbulence type="turbulence" baseFrequency="0.02" numOctaves="3" seed="5" result="turb"/>
+      <feDisplacementMap in="SourceGraphic" in2="turb" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <!-- ====== DEEP SPACE BACKGROUND ====== -->
+  <rect width="200" height="200" fill="url(#spaceBg)"/>
+
+  <!-- Distant nebula wisps -->
+  <ellipse cx="155" cy="45" rx="50" ry="25" fill="#220044" opacity="0.3" transform="rotate(20 155 45)"/>
+  <ellipse cx="40" cy="160" rx="40" ry="20" fill="#001133" opacity="0.25" transform="rotate(-15 40 160)"/>
+
+  <!-- ====== STAR FIELD ====== -->
+  <g filter="url(#starGlow)">
+    <!-- Bright stars -->
+    <circle cx="22" cy="18" r="1.2" fill="#ffffff" opacity="0.9"/>
+    <circle cx="175" cy="25" r="1.5" fill="#aaccff" opacity="0.95"/>
+    <circle cx="45" cy="42" r="0.8" fill="#fff" opacity="0.7"/>
+    <circle cx="160" cy="55" r="0.6" fill="#fff" opacity="0.6"/>
+    <circle cx="15" cy="80" r="1.0" fill="#ffddaa" opacity="0.8"/>
+    <circle cx="185" cy="95" r="0.7" fill="#fff" opacity="0.65"/>
+    <circle cx="30" cy="130" r="0.9" fill="#ccddff" opacity="0.75"/>
+    <circle cx="170" cy="140" r="1.1" fill="#fff" opacity="0.85"/>
+    <circle cx="55" cy="170" r="0.7" fill="#fff" opacity="0.6"/>
+    <circle cx="145" cy="178" r="1.3" fill="#ffeedd" opacity="0.9"/>
+    <circle cx="90" cy="15" r="0.8" fill="#fff" opacity="0.7"/>
+    <circle cx="110" cy="185" r="0.9" fill="#fff" opacity="0.75"/>
+    <circle cx="12" cy="155" r="0.5" fill="#fff" opacity="0.5"/>
+    <circle cx="188" cy="165" r="0.6" fill="#fff" opacity="0.55"/>
+    <circle cx="75" cy="8" r="0.7" fill="#ddeeff" opacity="0.6"/>
+    <circle cx="130" cy="10" r="0.5" fill="#fff" opacity="0.5"/>
+    <circle cx="8" cy="50" r="0.6" fill="#fff" opacity="0.55"/>
+    <circle cx="192" cy="38" r="0.8" fill="#fff" opacity="0.65"/>
+    <circle cx="38" cy="95" r="0.4" fill="#fff" opacity="0.4"/>
+    <circle cx="165" cy="115" r="0.5" fill="#fff" opacity="0.45"/>
+  </g>
+
+  <!-- Lensed (distorted) stars near the black hole -->
+  <g filter="url(#warpFilter)" opacity="0.5">
+    <circle cx="68" cy="78" r="0.8" fill="#ffcc88"/>
+    <circle cx="132" cy="82" r="0.7" fill="#ffddaa"/>
+    <circle cx="75" cy="120" r="0.6" fill="#ffcc88"/>
+    <circle cx="128" cy="118" r="0.9" fill="#ffeedd"/>
+  </g>
+
+  <!-- ====== RELATIVISTIC JETS ====== -->
+  <!-- Upper jet -->
+  <g opacity="0.5">
+    <polygon points="96,68 100,10 104,68" fill="url(#jetGradUp)" filter="url(#jetGlow)"/>
+    <polygon points="97.5,65 100,5 102.5,65" fill="url(#jetGradUp)" opacity="0.6"/>
+  </g>
+  <!-- Lower jet -->
+  <g opacity="0.4">
+    <polygon points="96,132 100,190 104,132" fill="url(#jetGradDown)" filter="url(#jetGlow)"/>
+    <polygon points="97.5,135 100,195 102.5,135" fill="url(#jetGradDown)" opacity="0.5"/>
+  </g>
+
+  <!-- ====== OUTER ACCRETION GLOW ====== -->
+  <g transform="rotate(-25 100 100)">
+    <ellipse cx="100" cy="100" rx="88" ry="30" fill="none" stroke="#ff3300" stroke-width="18" opacity="0.08" filter="url(#softGlow)"/>
+    <ellipse cx="100" cy="100" rx="82" ry="26" fill="none" stroke="#ff6600" stroke-width="10" opacity="0.12" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- ====== ACCRETION DISK (BACK/FAR SIDE - behind black hole) ====== -->
+  <g transform="rotate(-25 100 100)" clip-path="url(#diskClipTop)" mask="url(#holeInDisk)">
+    <!-- Outer cooler ring -->
+    <ellipse cx="100" cy="100" rx="78" ry="24" fill="none" stroke="#cc3300" stroke-width="8" opacity="0.5"/>
+    <ellipse cx="100" cy="100" rx="72" ry="21" fill="none" stroke="#dd5500" stroke-width="6" opacity="0.6"/>
+    <ellipse cx="100" cy="100" rx="66" ry="18" fill="none" stroke="#ee7700" stroke-width="5" opacity="0.7"/>
+    <!-- Hot inner ring -->
+    <ellipse cx="100" cy="100" rx="58" ry="15" fill="none" stroke="#ffaa33" stroke-width="4" opacity="0.8"/>
+    <ellipse cx="100" cy="100" rx="50" ry="12" fill="none" stroke="#ffcc66" stroke-width="3" opacity="0.85"/>
+    <ellipse cx="100" cy="100" rx="43" ry="9.5" fill="none" stroke="#ffddaa" stroke-width="2.5" opacity="0.9"/>
+    <ellipse cx="100" cy="100" rx="37" ry="7" fill="none" stroke="#ffeedd" stroke-width="2" opacity="0.95"/>
+
+    <!-- Doppler blueshift/redshift overlay -->
+    <ellipse cx="100" cy="100" rx="75" ry="22" fill="url(#dopplerShift)" opacity="0.5"/>
+  </g>
+
+  <!-- ====== GRAVITATIONAL LENSING RING (Einstein Ring) ====== -->
+  <circle cx="100" cy="100" r="42" fill="none" stroke="#ffbb44" stroke-width="1" opacity="0.4" filter="url(#softGlow)"/>
+  <circle cx="100" cy="100" r="44" fill="none" stroke="#ff8833" stroke-width="0.5" opacity="0.25"/>
+
+  <!-- ====== PHOTON SPHERE ====== -->
+  <circle cx="100" cy="100" r="36" fill="url(#photonSphere)" opacity="0.9"/>
+
+  <!-- ====== PHOTON RING (razor-thin bright ring) ====== -->
+  <circle cx="100" cy="100" r="33" fill="none" stroke="#ffcc55" stroke-width="1.8" filter="url(#photonRingGlow)" opacity="0.95"/>
+  <circle cx="100" cy="100" r="33" fill="none" stroke="#ffffff" stroke-width="0.6" opacity="0.8"/>
+
+  <!-- ====== EVENT HORIZON (absolute black) ====== -->
+  <circle cx="100" cy="100" r="28" fill="url(#eventHorizon)"/>
+  <!-- Shadow edge highlight -->
+  <circle cx="100" cy="100" r="28.5" fill="none" stroke="#ff440010" stroke-width="1"/>
+
+  <!-- ====== ACCRETION DISK (FRONT/NEAR SIDE - in front of black hole) ====== -->
+  <g transform="rotate(-25 100 100)" clip-path="url(#diskClipBottom)" mask="url(#holeInDisk)">
+    <!-- Brighter front side (Doppler boosted) -->
+    <ellipse cx="100" cy="100" rx="78" ry="24" fill="none" stroke="#cc3300" stroke-width="9" opacity="0.55"/>
+    <ellipse cx="100" cy="100" rx="72" ry="21" fill="none" stroke="#dd5500" stroke-width="7" opacity="0.65"/>
+    <ellipse cx="100" cy="100" rx="66" ry="18" fill="none" stroke="#ee8822" stroke-width="5.5" opacity="0.75"/>
+    <ellipse cx="100" cy="100" rx="58" ry="15" fill="none" stroke="#ffaa33" stroke-width="4.5" opacity="0.85"/>
+    <ellipse cx="100" cy="100" rx="50" ry="12" fill="none" stroke="#ffcc66" stroke-width="3.5" opacity="0.9"/>
+    <ellipse cx="100" cy="100" rx="43" ry="9.5" fill="none" stroke="#ffddaa" stroke-width="3" opacity="0.92"/>
+    <ellipse cx="100" cy="100" rx="37" ry="7" fill="none" stroke="#ffeedd" stroke-width="2.5" opacity="0.95"/>
+
+    <!-- Doppler overlay front -->
+    <ellipse cx="100" cy="100" rx="75" ry="22" fill="url(#dopplerShift)" opacity="0.6"/>
+
+    <!-- Bright highlight on approaching side -->
+    <ellipse cx="72" cy="103" rx="18" ry="8" fill="#ffffff" opacity="0.12" transform="rotate(-25 72 103)"/>
+  </g>
+
+  <!-- ====== FRONT DISK GLOW (covers event horizon edge naturally) ====== -->
+  <g transform="rotate(-25 100 100)" filter="url(#heavyGlow)" opacity="0.35">
+    <ellipse cx="100" cy="105" rx="65" ry="10" fill="none" stroke="#ff8844" stroke-width="3"/>
+  </g>
+
+  <!-- ====== SECONDARY LENSED IMAGE (thin arc above) ====== -->
+  <g transform="rotate(-25 100 100)" opacity="0.3">
+    <path d="M 55,88 Q 100,78 145,88" fill="none" stroke="#ffaa44" stroke-width="1.5" filter="url(#softGlow)"/>
+  </g>
+
+  <!-- ====== SUBTLE FRAME DRAGGING SWIRL ====== -->
+  <g opacity="0.08" transform="rotate(-25 100 100)">
+    <path d="M 35,100 Q 60,85 100,83 Q 140,81 165,100" fill="none" stroke="#ffcc88" stroke-width="2"/>
+    <path d="M 35,100 Q 60,115 100,117 Q 140,119 165,100" fill="none" stroke="#ffcc88" stroke-width="2"/>
+  </g>
+
+  <!-- ====== GRAVITATIONAL LENSING LIGHT ARCS ====== -->
+  <g opacity="0.15" filter="url(#softGlow)">
+    <path d="M 58,62 Q 48,80 52,100 Q 56,120 68,136" fill="none" stroke="#aaccff" stroke-width="0.8"/>
+    <path d="M 142,62 Q 152,80 148,100 Q 144,120 132,136" fill="none" stroke="#ffccaa" stroke-width="0.8"/>
+  </g>
+
+  <!-- ====== FINAL AMBIENT GLOW ====== -->
+  <circle cx="100" cy="100" r="50" fill="none" stroke="#ff6622" stroke-width="1" opacity="0.15" filter="url(#softGlow)"/>
+</svg>
